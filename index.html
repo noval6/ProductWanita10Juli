@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Riset Produk Fashion Wanita — Trending 7 Hari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0f0e10;--bg2:#17151a;--card:#1d1a20;--card2:#262130;--ink:#f4f0f2;--muted:#a79aa3;--line:#322b34;--rose:#f472b6;--rose2:#fb7185;--good:#4ade80;--neg:#f87171;--star:#fbbf24}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:18px 16px 70px}
+  header.top{background:radial-gradient(120% 140% at 0% 0%,#2e1726 0%,#17151a 55%);border:1px solid var(--line);border-radius:22px;padding:30px 24px;margin-bottom:16px}
+  .kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);font-weight:700}
+  header.top h1{font-size:27px;line-height:1.22;margin:12px 0 8px;font-weight:800}
+  header.top h1 .em{color:var(--rose)}
+  header.top p{color:var(--muted);font-size:14.5px}
+  .acct{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:linear-gradient(90deg,var(--rose),var(--rose2));color:#2a0d1c;padding:9px 18px;border-radius:999px;font-weight:700;font-size:13.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 8px}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-size:12.5px;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:14px 2px 22px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .crit{background:linear-gradient(180deg,#241621,#1d1a20 60%);border:1px solid #4a2c3e;border-radius:16px;padding:16px 18px;margin-bottom:22px}
+  .crit h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin-bottom:9px}
+  .crit ul{list-style:none;display:grid;gap:7px}
+  .crit li{font-size:13px;color:#e0d6dc;padding-left:20px;position:relative}
+  .crit li:before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}
+  .card.star{border-color:#5a4520;background:linear-gradient(180deg,#241d12,#1d1a20 45%)}
+  .card.top1{border-color:#5a2c45;background:linear-gradient(180deg,#26111d,#1d1a20 50%)}
+  .chead{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .rk{flex:none;width:46px;height:46px;border-radius:13px;background:var(--card2);border:1px solid var(--line);color:var(--rose);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+  .card.star .rk{background:linear-gradient(135deg,var(--star),#f59e0b);color:#1a1208;border:none}
+  .card.top1 .rk{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#2a0d1c;border:none}
+  .ctitle{flex:1;min-width:0}
+  .ctitle h2{font-size:18px;font-weight:750;line-height:1.32}
+  .tags{margin-top:7px;display:flex;gap:7px;flex-wrap:wrap}
+  .tag{font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#2a2430;color:var(--muted);border:1px solid var(--line)}
+  .tag.starflag{background:#3a2c12;color:var(--star);border-color:#5a4520}
+  .tag.win{background:#13301f;color:var(--good);border-color:#2f5a3f}
+  .tag.rose{background:#2e1422;color:var(--rose);border-color:#5a2c45}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 18px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .stat.hl{background:#13241d;border-color:#2f5a3f}
+  .stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .stat .v{font-size:15px;font-weight:750;margin-top:3px;color:var(--ink)}
+  .stat .v.pos{color:var(--good)}
+  .stat .v.neg{color:var(--neg)}
+  .stat .v.star{color:var(--star)}
+  .stat .v.conc{color:var(--good)}
+  .block{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+  .block:first-of-type{border-top:none;padding-top:0}
+  .block .lab{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--rose);margin-bottom:5px}
+  .block.kw .lab{color:#7dd3fc}
+  .block.usp .lab{color:#f7c873}
+  .block p{font-size:14px;color:#ded4da}
+  .links{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .btn{flex:1 1 0;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:13px 16px;border-radius:13px;font-weight:700;font-size:13.5px;text-align:center}
+  .btn.shop{background:linear-gradient(90deg,var(--rose),var(--rose2));color:#2a0d1c}
+  .btn.kalo{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn:active{opacity:.8}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}
+  table.cmp{width:100%;border-collapse:collapse;background:var(--card);font-size:12.5px;min-width:660px}
+  table.cmp th,table.cmp td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.cmp th{background:var(--bg2);font-weight:700;font-size:11px;text-transform:uppercase;color:var(--muted)}
+  table.cmp tr:last-child td{border-bottom:none}
+  table.cmp td.pos{color:var(--good);font-weight:650}
+  table.cmp td.neg{color:var(--neg);font-weight:650}
+  table.cmp td.star{color:var(--star);font-weight:650}
+  .sect-h{font-size:18px;font-weight:800;margin:32px 0 12px}
+  .note{background:#241621;border:1px solid #4a2c3e;border-radius:14px;padding:15px 17px;font-size:13px;color:#f0c9dd;margin-top:16px}
+  .note.cy{background:#11231f;border-color:#27483f;color:#aee5da}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;line-height:1.8}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}header.top h1{font-size:22px}.wrap{padding:14px 12px 56px}.btn{flex:1 1 100%}.ctitle h2{font-size:16.5px}}
+  </style></head><body><div class="wrap">
+
+  <header class="top">
+    <div class="kicker">Riset Produk · Niche Fashion Wanita 🌸</div>
+    <h1>14 Produk Fashion Wanita <span class="em">Berpotensi</span> ✨</h1>
+    <p>Riset Kalodata buat planning konten afiliasi fashion wanita — disaring dari penjualan massive (trending), growth wajar (bukan 9999%), dan <b>konsentrasi top-3 kreator &lt;40%</b> biar GMV nyebar rata & panggungnya masih lebar buat masuk.</p>
+    <div class="acct">🌸 Niche Fashion Wanita</div>
+  </header>
+
+  <div class="meta">
+    <div class="chip">📅 Data trending: <b>4–10 Jul 2026 (7 hari)</b></div>
+    <div class="chip">🧮 Konsentrasi: <b>11 Jun–10 Jul 2026 (30 hari)</b></div>
+    <div class="chip">🗂️ <b>Pakaian &amp; Pakaian Dalam Wanita</b></div>
+    <div class="chip">📊 Sumber: <b>Kalodata · TikTok Shop ID</b></div>
+  </div>
+
+  <div class="crit">
+    <h3>🎯 Filter yang dipakai</h3>
+    <ul>
+      <li><b>Konsentrasi penjualan top-3 kreator &lt;40%</b> (30 hari) — GMV terdistribusi, bukan dikuasai 3 creator gede</li>
+      <li><b>Penjualan massive / trending</b> di kategori wanita 7 hari terakhir</li>
+      <li><b>Growth masuk akal</b> — dibuang yang &gt;999% &amp; yang nggak ada komisi affiliate (komisi 1% &amp; "-" dibuang)</li>
+      <li>Diurut prioritas konten: growth positif &amp; relevan dulu, lalu volume tinggi, terakhir growth melandai</li>
+    </ul>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#4ade80"></span> Trending / growth sehat</span>
+    <span><span class="dot" style="background:#fbbf24"></span> Rising star — pantau ketat</span>
+    <span><span class="dot" style="background:#f87171"></span> Stok matang — growth melandai</span>
+  </div>
+
+  <!-- 1 -->
+  <div class="card top1">
+    <div class="chead">
+      <div class="rk">1</div>
+      <div class="ctitle">
+        <h2>Flare Highwaist Cutbray Jeans Stretch</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Jeans</span><span class="tag win">💰 Revenue #1 · Rp1,78 M</span><span class="tag win">🔥 +37,9%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp1,78 M</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">16.835</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+37,9%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp106 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">32,8%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Anchor kategori minggu ini: revenue <b>Rp1,78 M</b> (tertinggi se-kategori) dan growth masih ngegas <b>+37,9%</b> — jarang banget produk sebesar ini masih naik. Konsentrasi 32,8% dengan 1.407 kreator jualan, komisi 10%. Cutbray flare = siluet yang minggu lalu sempet koreksi, sekarang balik ngamuk.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Cutbray flare styling Y2K + before-after siluet kaki. Hook: "Cutbray yang lagi diborong se-TikTok, kaki auto jenjang."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Flare highwaist stretch ngangkat siluet, volume & growth dua-duanya gede — momentum paling aman buat masuk sekarang.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1735892585030584027" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1735892585030584027&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card star">
+    <div class="chead">
+      <div class="rk">2</div>
+      <div class="ctitle">
+        <h2>HAVEN Fitted Shirt — Kemeja Basic Slim Effect</h2>
+        <div class="tags"><span class="tag rose">Atasan / Kemeja</span><span class="tag starflag">★ Rising Star</span><span class="tag win">🔥 +101,7%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp415,50 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">6.615</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v star">+101,7%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp63 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">26,3%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Growth tertinggi yang lolos filter: <b>+101,7%</b> alias dobel dalam seminggu, konsentrasi tetap sehat 26,3% (561 kreator). Kemeja basic fitted "slim effect" = janji visual yang gampang dibuktiin di kamera. Harga 63rb impulse + komisi 10% — rasio effort-to-reward paling enak di list.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Try-on kemeja fitted, tonjolin efek badan keliatan rapih & slim. Hook: "Kemeja basic yang bikin badan auto keliatan slim, 60 ribuan doang."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Fitted cut slim effect, basic yang gampang di-mix — lagi momentum banget, masuk sebelum rame.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1732319067309573532" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1732319067309573532&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card star">
+    <div class="chead">
+      <div class="rk">3</div>
+      <div class="ctitle">
+        <h2>Kawisari Loui Loose Pants Scuba</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Kulot</span><span class="tag starflag">★ Rising Star</span><span class="tag win">🔥 +62,2% · Volume 10.928</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp622,67 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">10.928</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v star">+62,2%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp57 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">8%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">25,2%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Minggu lalu growth-nya masih koreksi, sekarang flip ke <b>+62,2%</b> dengan volume 10.928 — comeback yang real. Konsentrasi 25,2% (342 kreator), harga 57rb impulse. Kulot scuba anti-kusut buat kerja = demand stabil + repeat purchase.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Demo "anti kusut, nggak perlu disetrika" + OOTD kantor. Hook: "Kulot kerja anti kusut — dilipet, dilempar, tetep rapih."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Bahan scuba premium anti-kusut, highwaist formal-friendly, growth lagi naik kenceng.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1729859922771217292" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1729859922771217292&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card star">
+    <div class="chead">
+      <div class="rk">4</div>
+      <div class="ctitle">
+        <h2>Celana Barrel Pants Katun Streetwear</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Barrel</span><span class="tag starflag">★ Rising Star</span><span class="tag win">🔥 +63,6%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp385,47 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">6.831</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v star">+63,6%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp56 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">22,2%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Tren barrel pants makin kenceng: growth <b>+63,6%</b>, konsentrasi rendah 22,2% dengan 939 kreator — distribusi lebar tapi belum ada yang dominan. Harga 56rb + komisi 10% = combo volume-friendly. Siluet barrel lagi jadi "new baggy" di FYP fashion.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Fit-check barrel vs baggy biasa, tonjolin siluet melengkung. Hook: "Bukan baggy biasa — barrel pants yang lagi naik di FYP."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Katun adem, siluet barrel streetwear yang lagi hype, harga impulse — gampang di-scale kontennya.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1733565267801244954" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1733565267801244954&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">5</div>
+      <div class="ctitle">
+        <h2>Hana Moli Flared Long Pants / Celana Rok Layer</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Flared</span><span class="tag win">🔥 +50,6% · Konsentrasi 17,6%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp404,22 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">4.018</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+50,6%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp101 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">17,6%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Growth +50,6% dengan konsentrasi cuma <b>17,6%</b> (549 kreator) — salah satu distribusi tersehat di list. Model celana-rok layer flowy = unik secara visual, gampang stop-scroll. Komisi 10% di harga 100rb = cuan per closing lumayan.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Twirl/gerak biar layer-nya keliatan + styling hijab-friendly. Hook: "Celana tapi keliatan kayak rok — sopan, adem, gerak bebas."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Siluet layer feminin yang beda dari kulot biasa, hijab-friendly, GMV nyebar rata — panggung masih kosong.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1732011914363242099" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1732011914363242099&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">6</div>
+      <div class="ctitle">
+        <h2>Nice Jeans Loose Lipat Highwaist Stretch</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Jeans</span><span class="tag win">🔥 +51,3%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp497,15 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">5.324</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+51,3%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp93 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">8%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">39,0%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Growth +51,3% (naik dari +12,8% minggu lalu — akselerasi nyata), revenue hampir Rp500 JT. Catatan: konsentrasi 39% udah mepet batas, jadi masuknya harus cepet selagi masih kebagi rata ke 582 kreator.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Detail lipatan bawah + stretch test. Hook: "Jeans loose yang stretch-nya beneran, nggak nyeksek di paha."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Loose stretch highwaist dengan aksen lipat — pembeda visual dari jeans baggy sejenis.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1734377690481919863" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1734377690481919863&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">7</div>
+      <div class="ctitle">
+        <h2>AFF Lassie Alpha J79 Jeans Highwaist</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Jeans</span><span class="tag win">🔥 +48,6% · Konsentrasi 19%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp414,86 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">3.663</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+48,6%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp113 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">7%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">19,0%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Growth +48,6% + konsentrasi 19% (530 kreator) — sehat di dua metrik sekaligus. Jeans highwaist pinggang karet = selling point kenyamanan yang selalu works buat audience cewek yang males sama kancing ketat.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Demo pinggang karet + duduk-berdiri tanpa sesek. Hook: "Jeans yang pinggangnya karet — makan banyak pun aman."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Highwaist pinggang karet nyaman seharian, distribusi GMV rata — masih lowong buat kreator baru.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1729697686729819690" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1729697686729819690&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">8</div>
+      <div class="ctitle">
+        <h2>Ara Highwaist Pants — Loose Pants Wanita</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Kulot</span><span class="tag win">🔥 +28,8% · Konsentrasi 16,2%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp397,76 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">7.200</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+28,8%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp55 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">16,2%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Konsentrasi <b>16,2%</b> — paling rendah di top list ini, GMV kebagi ke 617 kreator hampir rata. Growth +28,8%, harga 55rb super impulse, komisi 10%. Produk "aman" yang cocok jadi filler content rutin.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>OOTD harian 3 warna + mix-match atasan. Hook: "Celana 55 ribu yang bisa buat kuliah, kerja, sama hangout."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Harga impulse, komisi 10%, distribusi paling sehat — low risk high consistency.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1732440395786585828" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1732440395786585828&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">9</div>
+      <div class="ctitle">
+        <h2>Hanalisa Setelan Vest + Lavie Pants Kulot</h2>
+        <div class="tags"><span class="tag rose">One Set / Vest</span><span class="tag win">🔥 +28,5%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp344,60 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">7.313</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+28,5%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp47 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">31,5%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>One set vest + kulot di harga <b>47rb</b> — value perception gila, makanya volume 7.313 seminggu. Growth +28,5%, konsentrasi 31,5% (847 kreator), komisi 10%. Kategori one set selalu enak dikontenin karena satu produk = satu outfit jadi.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Unboxing + langsung try-on "outfit jadi 1 detik". Hook: "47 ribu dapet vest sama celana — seriusan satu set."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Satu set langsung jadi outfit, harga di bawah 50rb, komisi 10% — impulse buy machine.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1735336469623441015" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1735336469623441015&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">10</div>
+      <div class="ctitle">
+        <h2>KKTOP Cargo Pants High Waist Korean Style</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Cargo</span><span class="tag win">🔥 +32,9%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp489,88 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">3.039</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+32,9%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp161 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">6%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">37,9%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Cargo oversize Korean style dengan growth +32,9% dan revenue hampir Rp490 JT di harga premium 161rb — AOV tinggi jadi komisi 6% tetep berasa. Konsentrasi 37,9% masih lolos tapi pantau. Angle streetwear/tomboy chic yang jarang digarap di niche cewek.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Styling cargo 3 cara: streetwear, casual, semi-formal. Hook: "Cargo pants yang bikin outfit polosan langsung keliatan effort."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Oversize Korean cut, banyak kantong fungsional, AOV gede — cuan per closing tebel.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1733210773635827166" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1733210773635827166&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">11</div>
+      <div class="ctitle">
+        <h2>BYACLOTH Pou Barrel Pants</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Barrel</span><span class="tag win">🔥 +33,5%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp348,41 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">2.604</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+33,5%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp134 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">38,3%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Konfirmasi tren barrel (bareng rank 4): versi premium-nya di 134rb dengan komisi 10% — sekali closing dapet ~13rb. Growth +33,5%, 490 kreator. Konsentrasi 38,3% mepet, tapi tren barrel lagi di fase naik jadi masih worth masuk cepat.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Compare barrel murah vs premium, tonjolin jahitan & jatuhnya bahan. Hook: "Barrel pants yang jatuhnya bagus itu beda — ini contohnya."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Barrel fit premium, komisi 10% di AOV 134rb — cuan per konversi paling gede di tren barrel.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1734615204197074906" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1734615204197074906&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">12</div>
+      <div class="ctitle">
+        <h2>Celana Jeans Elastic Waistband Straight</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Jeans</span><span class="tag win">🔥 +19,5%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp432,97 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">4.513</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+19,5%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp96 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">10%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">26,0%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Konsisten lintas minggu — minggu lalu +29,9%, sekarang masih +19,5%. Konsentrasi 26% (312 kreator), komisi 10%. Baggy straight dengan elastic waistband = produk evergreen yang nggak perlu nunggu momen tren.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Demo elastic waistband + fit-check baggy. Hook: "Jeans baggy yang nggak bikin perut sesek — pinggangnya ngikutin badan."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Elastic waistband nyaman, straight cut gampang di-mix, performa stabil berminggu-minggu.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1729606948440212579" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1729606948440212579&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">13</div>
+      <div class="ctitle">
+        <h2>JN Arumie Blouse Motif Rayon</h2>
+        <div class="tags"><span class="tag rose">Atasan / Blouse</span><span class="tag">Volume 10.073 · 1.841 kreator</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp579,72 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">10.073</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v pos">+11,6%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp58 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">4%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">29,8%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Masih naik +11,6% dengan basis kreator terluas di list: <b>1.841 kreator</b>, konsentrasi 29,8%. Volume 10.073/minggu. Komisi cuma 4% jadi mainnya murni volume — cocok buat konten low-effort yang diproduksi banyak.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Blouse formal styling kerja + close-up motif. Hook: "Blouse motif yang bikin outfit kantor nggak ngebosenin."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Rayon adem, motif variatif, proven demand — tinggal ikut formula konten yang udah jalan.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1735811830568552439" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1735811830568552439&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <!-- 14 -->
+  <div class="card">
+    <div class="chead">
+      <div class="rk">14</div>
+      <div class="ctitle">
+        <h2>COD LULU Jeans Kulot Korea</h2>
+        <div class="tags"><span class="tag rose">Bawahan / Jeans</span><span class="tag">💰 Rp858,74 JT · Konsentrasi 15,2%</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="l">Pendapatan</div><div class="v">Rp858,74 JT</div></div>
+      <div class="stat"><div class="l">Penjualan</div><div class="v">7.425</div></div>
+      <div class="stat"><div class="l">Pertumbuhan</div><div class="v neg">-4,5%</div></div>
+      <div class="stat"><div class="l">Harga</div><div class="v">~Rp116 RB</div></div>
+      <div class="stat"><div class="l">Komisi</div><div class="v">5%</div></div>
+      <div class="stat hl"><div class="l">Konsentrasi</div><div class="v conc">15,2%</div></div>
+    </div>
+    <div class="block"><span class="lab">🎯 Kenapa Berpotensi</span><p>Revenue kedua terbesar yang lolos filter (Rp858,74 JT), konsentrasi <b>15,2%</b> dengan 1.106 kreator — distribusi paling demokratis di list. Growth -4,5% cuma flat-ish, bukan anjlok. Demand baggy kulot Korea ini udah proven berbulan-bulan.</p></div>
+    <div class="block kw"><span class="lab">🎬 Konten yang Winning</span><p>Fit-check baggy kulot 3 occasion. Hook: "Baggy jeans Korea sejuta umat — emang senyaman itu."</p></div>
+    <div class="block usp"><span class="lab">⭐ USP</span><p>Highwaist longgar di paha, denim adem, demand stabil — aman buat konten evergreen.</p></div>
+    <div class="links">
+      <a class="btn shop" href="https://shop.tiktok.com/view/product/1731277160614364405" target="_blank">🛒 TikTok Shop</a>
+      <a class="btn kalo" href="https://www.kalodata.com/product/detail?id=1731277160614364405&language=id-ID&currency=IDR&region=ID&dateRange=%5B%222026-07-04%22%2C%222026-07-10%22%5D&cateValue=%5B%5B%22601152%22%5D%5D" target="_blank">📊 Detail Kalodata</a>
+    </div>
+  </div>
+
+  <div class="sect-h">📋 Tabel Perbandingan</div>
+  <div class="tablewrap">
+  <table class="cmp">
+    <tr><th>#</th><th>Produk</th><th>Pendapatan</th><th>Terjual</th><th>Growth</th><th>Harga</th><th>Komisi</th><th>Konsentrasi</th></tr>
+    <tr><td>1</td><td>Flare Cutbray Jeans Stretch</td><td>Rp1,78 M</td><td>16.835</td><td class="pos">+37,9%</td><td>Rp106 RB</td><td>10%</td><td>32,8%</td></tr>
+    <tr><td>2</td><td>HAVEN Fitted Shirt</td><td>Rp415,50 JT</td><td>6.615</td><td class="star">+101,7%</td><td>Rp63 RB</td><td>10%</td><td>26,3%</td></tr>
+    <tr><td>3</td><td>Kawisari Loui Scuba</td><td>Rp622,67 JT</td><td>10.928</td><td class="star">+62,2%</td><td>Rp57 RB</td><td>8%</td><td>25,2%</td></tr>
+    <tr><td>4</td><td>Barrel Pants Katun</td><td>Rp385,47 JT</td><td>6.831</td><td class="star">+63,6%</td><td>Rp56 RB</td><td>10%</td><td>22,2%</td></tr>
+    <tr><td>5</td><td>Hana Moli Flared</td><td>Rp404,22 JT</td><td>4.018</td><td class="pos">+50,6%</td><td>Rp101 RB</td><td>10%</td><td>17,6%</td></tr>
+    <tr><td>6</td><td>Nice Jeans Loose</td><td>Rp497,15 JT</td><td>5.324</td><td class="pos">+51,3%</td><td>Rp93 RB</td><td>8%</td><td>39,0%</td></tr>
+    <tr><td>7</td><td>AFF Lassie Alpha J79</td><td>Rp414,86 JT</td><td>3.663</td><td class="pos">+48,6%</td><td>Rp113 RB</td><td>7%</td><td>19,0%</td></tr>
+    <tr><td>8</td><td>Ara Highwaist Pants</td><td>Rp397,76 JT</td><td>7.200</td><td class="pos">+28,8%</td><td>Rp55 RB</td><td>10%</td><td>16,2%</td></tr>
+    <tr><td>9</td><td>Hanalisa Setelan Vest</td><td>Rp344,60 JT</td><td>7.313</td><td class="pos">+28,5%</td><td>Rp47 RB</td><td>10%</td><td>31,5%</td></tr>
+    <tr><td>10</td><td>KKTOP Cargo Pants</td><td>Rp489,88 JT</td><td>3.039</td><td class="pos">+32,9%</td><td>Rp161 RB</td><td>6%</td><td>37,9%</td></tr>
+    <tr><td>11</td><td>BYACLOTH Pou Barrel</td><td>Rp348,41 JT</td><td>2.604</td><td class="pos">+33,5%</td><td>Rp134 RB</td><td>10%</td><td>38,3%</td></tr>
+    <tr><td>12</td><td>Jeans Elastic Waistband</td><td>Rp432,97 JT</td><td>4.513</td><td class="pos">+19,5%</td><td>Rp96 RB</td><td>10%</td><td>26,0%</td></tr>
+    <tr><td>13</td><td>JN Arumie Blouse</td><td>Rp579,72 JT</td><td>10.073</td><td class="pos">+11,6%</td><td>Rp58 RB</td><td>4%</td><td>29,8%</td></tr>
+    <tr><td>14</td><td>COD LULU Kulot Korea</td><td>Rp858,74 JT</td><td>7.425</td><td class="neg">-4,5%</td><td>Rp116 RB</td><td>5%</td><td>15,2%</td></tr>
+  </table>
+  </div>
+
+  <div class="note cy"><b>📖 Cara baca konsentrasi:</b> angka % = porsi GMV 30 hari yang dikuasai 3 kreator teratas. Makin kecil = makin nyebar = makin gampang buat kreator baru dapet slice. Di bawah 20% itu udah kategori "panggung terbuka"; 30-40% masih oke tapi ada beberapa pemain gede.</div>
+
+  <div class="sect-h">👀 Watchlist — Rame Tapi Masih Dikuasai Top Creator</div>
+  <div class="tablewrap">
+  <table class="cmp">
+    <tr><th>Produk</th><th>Pendapatan</th><th>Growth</th><th>Komisi</th><th>Konsentrasi</th><th>Catatan</th></tr>
+    <tr><td>KALE Set Rayon (Kulot Lebar)</td><td>Rp1,03 M</td><td class="pos">+13%</td><td>6%</td><td class="neg">49,5%</td><td>Revenue Rp1M+ tapi separuh GMV di 3 kreator</td></tr>
+    <tr><td>GRENEY Gbras 2PCS Bra</td><td>Rp633,37 JT</td><td class="star">+85,9%</td><td>8%</td><td class="neg">52,1%</td><td>Growth gila, tapi cuma 57 kreator — brand-controlled</td></tr>
+    <tr><td>KKTOP CloudSoft Highwaist</td><td>Rp514,43 JT</td><td class="star">+69,3%</td><td>6%</td><td class="neg">47,3%</td><td>Naik kenceng — masuk kalau konsentrasinya turun</td></tr>
+    <tr><td>Wispie Kemeja Ospek</td><td>Rp575,37 JT</td><td class="pos">+7,6%</td><td>7%</td><td class="neg">44,7%</td><td>Niche ospek/formal musiman, cek lagi pas back-to-campus</td></tr>
+  </table>
+  </div>
+
+  <div class="note"><b>⚡ Catatan eksekusi:</b> tren paling jelas minggu ini ada di <b>barrel pants</b> (2 produk lolos, dua-duanya growth 30%+) dan <b>comeback flare/cutbray</b> di posisi #1. Prioritas konten: HAVEN fitted shirt (growth 2x, panggung masih sepi) → barrel pants → kulot scuba Kawisari. Item 47-60rb (Hanalisa, Ara, Barrel) enak buat konten volume harian; KKTOP Cargo & BYACLOTH buat konten AOV gede. Watchlist dicek lagi minggu depan — terutama KKTOP CloudSoft.</div>
+
+  <footer>Riset Produk · Niche Fashion Wanita<br>Data: Kalodata · TikTok Shop Indonesia · 4–10 Juli 2026</footer>
+</div></body></html>
